@@ -56,6 +56,12 @@ Most of what I ship works in **Uzbek, Russian and English**.
   <img src="https://raw.githubusercontent.com/olimjongulomov320-eng/olimjongulomov320-eng/output/languages.svg" alt="Top programming languages" width="49%">
 </p>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/olimjongulomov320-eng/olimjongulomov320-eng/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/olimjongulomov320-eng/olimjongulomov320-eng/output/snake-light.svg">
+  <img alt="Contribution snake eating my GitHub contribution graph" src="https://raw.githubusercontent.com/olimjongulomov320-eng/olimjongulomov320-eng/output/snake-dark.svg" width="100%">
+</picture>
+
 ### Focus right now
 
 - AI agents that do real legal work: research, document drafting, case control
