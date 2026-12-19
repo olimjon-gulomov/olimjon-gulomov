@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/profile-cards.yml"]
+    paths: ["scripts/**", "data/**", ".github/workflows/profile-cards.yml"]
 
 permissions:
   contents: write

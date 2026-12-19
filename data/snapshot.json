@@ -1,0 +1,42 @@
+{
+  "repos": 22,
+  "languages": {
+    "TypeScript": {
+      "bytes": 3944735,
+      "color": "#3178c6"
+    },
+    "CSS": {
+      "bytes": 183878,
+      "color": "#663399"
+    },
+    "JavaScript": {
+      "bytes": 1977988,
+      "color": "#f1e05a"
+    },
+    "HTML": {
+      "bytes": 13038571,
+      "color": "#e34c26"
+    },
+    "Python": {
+      "bytes": 2112804,
+      "color": "#3572A5"
+    },
+    "Shell": {
+      "bytes": 4973,
+      "color": "#89e051"
+    },
+    "Procfile": {
+      "bytes": 25,
+      "color": "#3B2F63"
+    },
+    "Dockerfile": {
+      "bytes": 1171,
+      "color": "#384d54"
+    },
+    "Mako": {
+      "bytes": 704,
+      "color": "#7e858d"
+    }
+  },
+  "taken": "2026-12-19"
+}

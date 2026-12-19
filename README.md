@@ -15,11 +15,11 @@ Most of what I ship works in **Uzbek, Russian and English**.
 | Project | What it is | Stack |
 | :-- | :-- | :-- |
 | **[Cyber Qalqon](https://github.com/olimjongulomov320-eng/cyberqalqon)** · [cyber-qalqon.uz](https://cyber-qalqon.uz) | Learning platform for cybersecurity & AI: courses, practice problems and progress tracking | Next.js · Express · PostgreSQL |
-| **[Stratega](https://github.com/olimjongulomov320-eng/stratega)** · [stratega.uz](https://stratega.uz) | B2B product catalog (UZ/RU/EN, SEO-ready) with a full admin ERP: stock, RFQs, quotations, orders, analytics | Next.js 16 · Prisma · PostgreSQL |
+| **[Stratega](https://stratega.uz)** · 🔒 private repo | B2B product catalog (UZ/RU/EN, SEO-ready) with a full admin ERP: stock, RFQs, quotations, orders, analytics | Next.js 16 · Prisma · PostgreSQL |
 | **[SmartLex](https://github.com/olimjongulomov320-eng/smartlexai.uz)** · [smartlexai.uz](https://smartlexai.uz) | Website for an AI contract platform: templates, AI risk review in Word, approvals & deadlines | HTML · CSS · multilingual SEO |
 | **[GSP AI Legal Platform](https://github.com/olimjongulomov320-eng/gsp-ai-legal-platform)** · [live demo](https://olimjongulomov320-eng.github.io/gsp-ai-legal-platform/) | Law-firm automation: case management, kanban, AI assistant, legal document generator | JavaScript · LLM APIs |
-| **[Law-Firm Research Agent](https://github.com/olimjongulomov320-eng/agentvideo)** | AI agent that researches a firm's history, verifies every fact and writes a ready-to-shoot video script | Python · AI agents · Telegram |
-| **[SellerHub](https://github.com/olimjongulomov320-eng/sellerhub)** | Multi-marketplace seller dashboard: products, inventory, orders, listing sync and automations | Next.js · Prisma · PostgreSQL |
+| **Law-Firm Research Agent** · 🔒 private repo | AI agent that researches a firm's history, verifies every fact and writes a ready-to-shoot video script | Python · AI agents · Telegram |
+| **SellerHub** · 🔒 private repo | Multi-marketplace seller dashboard: products, inventory, orders, listing sync and automations | Next.js · Prisma · PostgreSQL |
 
 ### Websites
 

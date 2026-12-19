@@ -2,6 +2,7 @@
 """Build the animated SVG cards for the profile README.
 
     python3 scripts/build_cards.py stats <out_dir>   # stats.svg + languages.svg (needs GITHUB_TOKEN)
+    python3 scripts/build_cards.py snapshot data     # data/snapshot.json, run locally with a token that sees private repos
     python3 scripts/build_cards.py typing <out_dir>  # typing.svg (no network)
 
 Standard library only, so the GitHub Action needs no installs.
@@ -34,8 +35,18 @@ query($login: String!) {
       restrictedContributionsCount
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
     }
-    repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 100) {
+  }
+}
+"""
+
+# Languages and repo count include private repos, which the Action's GITHUB_TOKEN cannot see.
+# They come from data/snapshot.json, refreshed locally with: GITHUB_TOKEN=$(gh auth token) ... snapshot data
+SNAPSHOT_QUERY = """
+query($login: String!, $after: String) {
+  user(login: $login) {
+    repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $after) {
       totalCount
+      pageInfo { hasNextPage endCursor }
       nodes { languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } }
     }
   }
@@ -43,11 +54,11 @@ query($login: String!) {
 """
 
 
-def fetch():
+def gql(query, variables):
     token = os.environ["GITHUB_TOKEN"]
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"login": USER}}).encode(),
+        data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": f"bearer {token}", "Content-Type": "application/json", "User-Agent": "profile-cards"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -57,7 +68,28 @@ def fetch():
     return body["data"]["user"]
 
 
-def summarize(user):
+def fetch():
+    return gql(QUERY, {"login": USER})
+
+
+def snapshot():
+    langs, total, after = {}, 0, None
+    while True:
+        repos = gql(SNAPSHOT_QUERY, {"login": USER, "after": after})["repositories"]
+        total = repos["totalCount"]
+        for repo in repos["nodes"]:
+            for e in repo["languages"]["edges"]:
+                name = e["node"]["name"]
+                size, color = langs.get(name, (0, e["node"]["color"]))
+                langs[name] = (size + e["size"], color or BLUE)
+        if not repos["pageInfo"]["hasNextPage"]:
+            break
+        after = repos["pageInfo"]["endCursor"]
+    return {"repos": total, "languages": {n: {"bytes": s, "color": c} for n, (s, c) in langs.items()},
+            "taken": dt.date.today().isoformat()}
+
+
+def summarize(user, snap):
     cc = user["contributionsCollection"]
     days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
     counts = [d["contributionCount"] for d in days]
@@ -72,24 +104,17 @@ def summarize(user):
         if not c:
             break
         current += 1
-    langs = {}
-    for repo in user["repositories"]["nodes"]:
-        for e in repo["languages"]["edges"]:
-            name = e["node"]["name"]
-            if name in NOT_CODE:
-                continue
-            size, color = langs.get(name, (0, e["node"]["color"]))
-            langs[name] = (size + e["size"], color or BLUE)
+    langs = {n: (v["bytes"], v["color"]) for n, v in snap["languages"].items() if n not in NOT_CODE}
     total = sum(s for s, _ in langs.values()) or 1
     top = sorted(langs.items(), key=lambda kv: -kv[1][0])[:5]
     return {
-        "contributions": cc["contributionCalendar"]["totalContributions"] + cc["restrictedContributionsCount"],
-        "commits": cc["totalCommitContributions"],
+        "contributions": cc["contributionCalendar"]["totalContributions"],
+        "best_day": max(counts, default=0),
         "active_days": sum(1 for c in counts if c),
         "current_streak": current,
         "longest_streak": longest,
-        "repos": user["repositories"]["totalCount"],
-        "languages": [(n, s / total * 100, col) for n, (s, col) in top],
+        "repos": snap["repos"],
+        "languages": [(n, s / total * 100, col) for n, (s, col) in top if s / total >= 0.01],
     }
 
 
@@ -135,11 +160,11 @@ def fmt(n):
 def stats_svg(s):
     tiles = [
         ("Contributions", s["contributions"], True),
-        ("Commits", s["commits"], False),
         ("Active days", s["active_days"], False),
+        ("Best day", s["best_day"], False),
         ("Current streak", s["current_streak"], False),
         ("Longest streak", s["longest_streak"], False),
-        ("Public repos", s["repos"], False),
+        ("Repositories", s["repos"], False),
     ]
     steps, step_t = 12, 0.07
     out = []
@@ -237,8 +262,12 @@ def main():
     os.makedirs(out, exist_ok=True)
     if mode == "typing":
         open(os.path.join(out, "typing.svg"), "w").write(typing_svg())
+    elif mode == "snapshot":
+        json.dump(snapshot(), open(os.path.join(out, "snapshot.json"), "w"), indent=2)
     elif mode == "stats":
-        s = summarize(fetch())
+        here = os.path.dirname(os.path.abspath(__file__))
+        snap = json.load(open(os.path.join(here, "..", "data", "snapshot.json")))
+        s = summarize(fetch(), snap)
         open(os.path.join(out, "stats.svg"), "w").write(stats_svg(s))
         open(os.path.join(out, "languages.svg"), "w").write(languages_svg(s))
         print(json.dumps({k: v for k, v in s.items()}, default=str))
