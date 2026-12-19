@@ -2,6 +2,10 @@
   <img src="assets/banner.svg" alt="AI & Legal-Tech Builder — Building AI tools for law firms & businesses in Uzbekistan" width="100%">
 </p>
 
+<p align="center">
+  <img src="assets/typing.svg" alt="Building AI agents for law firms · Automating contracts with AI · Shipping websites in UZ · RU · EN · Turning legal work into software" height="40">
+</p>
+
 I build **AI-powered products for the legal world** and fast, multilingual websites for businesses in Uzbekistan:
 contract and law-firm platforms, multi-agent research tools, learning platforms and B2B catalogs with ERP back-offices.
 Most of what I ship works in **Uzbek, Russian and English**.
@@ -45,8 +49,19 @@ Most of what I ship works in **Uzbek, Russian and English**.
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white)
 ![Telegram Bots](https://img.shields.io/badge/Telegram_Bots-26A5E4?style=flat-square&logo=telegram&logoColor=white)
 
+### GitHub activity
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/olimjongulomov320-eng/olimjongulomov320-eng/output/stats.svg" alt="GitHub activity: contributions, commits, streaks and repositories" width="49%">
+  <img src="https://raw.githubusercontent.com/olimjongulomov320-eng/olimjongulomov320-eng/output/languages.svg" alt="Top programming languages" width="49%">
+</p>
+
 ### Focus right now
 
 - AI agents that do real legal work: research, document drafting, case control
 - Contract automation and legal-tech products for the Uzbek market
 - Fast, SEO-ready multilingual websites (UZ · RU · EN)
+
+### Get in touch
+
+<a href="https://t.me/dourthingsman"><img src="https://img.shields.io/badge/Telegram-@dourthingsman-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram @dourthingsman"></a>
