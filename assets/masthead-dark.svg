@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-label="Olimjon Gulomov. Freelance developer in Tashkent. Available for work."><style>
+@media (prefers-reduced-motion: no-preference) {
+  .in { animation: up .6s cubic-bezier(.16,1,.3,1) backwards; }
+  .draw { animation: draw 1.4s cubic-bezier(.65,0,.35,1) .15s backwards; }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow .9s cubic-bezier(.16,1,.3,1) backwards; }
+  .breathe { animation: breathe 3.2s ease-in-out infinite; }
+}
+@keyframes up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes draw { from { stroke-dashoffset: 840; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes breathe { 50% { opacity: .3; } }
+</style><text class="in" x="0" y="34" font-family='ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' font-size="11" letter-spacing="1.6" fill="#9B9A97">FREELANCE DEVELOPER / TASHKENT, UZBEKISTAN</text><g class="in" style="animation-delay:80ms"><rect x="683.8" y="20" width="156.2" height="20" rx="10" fill="#1F2D21"/><circle class="breathe" cx="696.8" cy="30" r="3" fill="#9CCB9F"/><text x="705.8" y="34" font-family='ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' font-size="10.5" letter-spacing=".8" fill="#9CCB9F">AVAILABLE FOR WORK</text></g><text class="in" style="animation-delay:120ms" x="-2" y="104" font-family='"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif' font-size="54" letter-spacing="-1.2" fill="#E6E5E1">Olimjon Gulomov</text><text class="in" style="animation-delay:220ms" x="0" y="142" font-family='"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif' font-style="italic" font-size="19" fill="#9B9A97">Websites and AI tools, lately mostly for law firms.</text><text class="in" style="animation-delay:320ms" x="840" y="142" text-anchor="end" font-family='ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' font-size="11" letter-spacing="1.6" fill="#6F6E6B">UZ / RU / EN</text><line class="draw" x1="0" y1="176" x2="840" y2="176" stroke="#E6E5E1" stroke-width="1" stroke-dasharray="840" stroke-dashoffset="0"/><line class="draw" x1="0" y1="180" x2="840" y2="180" stroke="#2C2C2B" stroke-width="1" stroke-dasharray="840" stroke-dashoffset="0" style="animation-delay:300ms"/></svg>

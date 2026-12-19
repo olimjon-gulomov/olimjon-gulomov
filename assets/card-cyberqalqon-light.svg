@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="176" viewBox="0 0 416 176" role="img" aria-label="Cyber Qalqon: A place to learn cybersecurity and AI, with lessons and practice problems."><style>
+@media (prefers-reduced-motion: no-preference) {
+  .in { animation: up .6s cubic-bezier(.16,1,.3,1) backwards; }
+  .draw { animation: draw 1.4s cubic-bezier(.65,0,.35,1) .15s backwards; }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow .9s cubic-bezier(.16,1,.3,1) backwards; }
+  .breathe { animation: breathe 3.2s ease-in-out infinite; }
+}
+@keyframes up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes draw { from { stroke-dashoffset: 840; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes breathe { 50% { opacity: .3; } }
+</style><g class="in"><rect x=".5" y=".5" width="415" height="175" rx="8" fill="#FBFBFA" stroke="#EAEAEA"/><g class="in"><rect x="24.0" y="22" width="61.4" height="20" rx="10" fill="#E1F3FE"/><text x="34.0" y="36" font-family='ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' font-size="10.5" letter-spacing=".8" fill="#1F6C9F">EDTECH</text></g><text x="392" y="36" text-anchor="end" font-family='ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' font-size="11" fill="#787774" letter-spacing="0">cyber-qalqon.uz ↗</text><text x="24" y="84" font-family='"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif' font-size="24" letter-spacing="-.4" fill="#2F3437">Cyber Qalqon</text><text x="24" y="110" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif' font-size="13.5" fill="#787774">A place to learn cybersecurity and AI, with lessons</text><text x="24" y="129" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif' font-size="13.5" fill="#787774">and practice problems.</text><text x="24" y="154" font-family='ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' font-size="11" fill="#A5A4A0">Next.js, Express, Postgres</text></g></svg>
