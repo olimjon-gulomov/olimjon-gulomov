@@ -14,7 +14,7 @@ import sys
 import urllib.request
 from html import escape
 
-USER = os.environ.get("GH_USER", "olimjongulomov320-eng")
+USER = os.environ.get("GH_USER", "olimjon-gulomov")
 
 SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif'
 SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif'
