@@ -36,4 +36,4 @@ Mostly Next.js and TypeScript, Python for anything with agents or bots, and Post
 
 ### Say hi
 
-I'm taking on freelance projects. The quickest way to reach me is Telegram: [@dourthingsman](https://t.me/dourthingsman)
+I'm taking on freelance projects. The quickest way to reach me is Telegram: [@olimjondev](https://t.me/olimjondev)
